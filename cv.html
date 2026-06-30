@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Ahmed Hisham · CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(#200016, #10001f);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        header {
+            position: fixed;
+            width: 95%;
+            max-width: 1400px;
+            padding: 15px 25px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(32, 0, 22, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+            header ul {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                list-style: none;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+                header ul li a {
+                    padding: 8px 18px;
+                    border-radius: 25px;
+                    font-size: 15px;
+                    font-weight: 500;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                }
+
+                    header ul li a:hover,
+                    .active {
+                        background: #fff;
+                        color: #200016;
+                        transform: translateY(-2px);
+                        box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+                    }
+
+        .logo-container {
+            margin: 0;
+        }
+
+        .logo {
+            display: block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .logo:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 20px rgba(77, 171, 247, 0.7);
+            }
+
+            .logo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .main {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+            .main::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                height: 100px;
+                width: 100%;
+                background: linear-gradient(to top, #200016, transparent);
+                z-index: 2;
+            }
+
+            .main img {
+                position: absolute;
+                width: 100%;
+                height: 100vh;
+                object-fit: cover;
+                will-change: transform;
+            }
+
+        .AH {
+            color: #fff;
+            font-size: 30px;
+            text-transform: uppercase;
+            transform: translateY(-140px);
+            z-index: 5;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .content {
+            color: #fff;
+            padding: 50px 30px;
+            background: #200016;
+            min-height: calc(100vh - 200px);
+            margin-top: 100px;
+        }
+
+            /* ===== SECTION TITLES - ROTATE ONCE 360° ===== */
+            .content h2 {
+                margin: 20px 0 30px;
+                font-size: 40px;
+                text-align: center;
+                color: #fff;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+                display: inline-block;
+                width: 100%;
+                transform-style: preserve-3d;
+                perspective: 600px;
+                backface-visibility: hidden;
+                cursor: default;
+                transition: all 0.3s ease;
+            }
+
+        /* Animation for 360° rotation - plays once */
+        @keyframes rotateOnce {
+            0% {
+                transform: rotateY(0deg) scale(1);
+            }
+
+            100% {
+                transform: rotateY(360deg) scale(1.05);
+            }
+        }
+
+        .content h2:hover {
+            animation: rotateOnce 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            color: #4dabf7;
+            text-shadow: 0 0 30px rgba(77, 171, 247, 0.4);
+        }
+
+        .content h2 i {
+            margin-right: 15px;
+            color: #4dabf7;
+            transition: all 0.3s ease;
+        }
+
+        .content h2:hover i {
+            color: #fff;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+            .welcome-text p {
+                margin: 15px 0;
+            }
+
+            .welcome-text .highlight {
+                color: #4dabf7;
+                font-weight: 600;
+            }
+
+        .profile-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+            .profile-content .highlight {
+                color: #4dabf7;
+                font-weight: 600;
+            }
+
+        .contact-details {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(77, 171, 247, 0.25);
+            transition: all 0.3s ease;
+        }
+
+            .contact-details:hover {
+                border-color: rgba(77, 171, 247, 0.6);
+                box-shadow: 0 0 30px rgba(77, 171, 247, 0.1);
+            }
+
+            .contact-details p {
+                margin: 10px 0;
+            }
+
+            .contact-details a {
+                color: #4dabf7;
+                transition: all 0.3s ease;
+            }
+
+                .contact-details a:hover {
+                    color: #fff;
+                    text-decoration: underline;
+                }
+
+        .education-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .education-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4dabf7;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(77, 171, 247, 0.15);
+            transition: all 0.3s ease;
+        }
+
+            .education-item:hover {
+                transform: translateX(8px);
+                border-color: rgba(77, 171, 247, 0.5);
+                box-shadow: 0 0 30px rgba(77, 171, 247, 0.08);
+            }
+
+            .education-item h3 {
+                color: #4dabf7;
+                margin-bottom: 10px;
+                font-size: 24px;
+            }
+
+        .degree {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .gba-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4dabf7, #6c5ce7);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+            color: #fff;
+        }
+
+        .location {
+            color: #ccc;
+            margin: 5px 0;
+        }
+
+        .date {
+            color: #fff;
+            background: #4dabf7;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .skills-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skills-scroll-wrapper {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 15px 10px 25px 10px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+            .skills-scroll-wrapper::-webkit-scrollbar {
+                height: 6px;
+            }
+
+            .skills-scroll-wrapper::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 10px;
+            }
+
+            .skills-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: linear-gradient(90deg, #4dabf7, #6c5ce7);
+                border-radius: 10px;
+            }
+
+        .skill-card {
+            min-width: 260px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 25px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+            .skill-card:hover {
+                transform: translateY(-8px) scale(1.02);
+                background: rgba(77, 171, 247, 0.12);
+                border-color: rgba(77, 171, 247, 0.3);
+                box-shadow: 0 15px 40px rgba(77, 171, 247, 0.15);
+            }
+
+            .skill-card h3 {
+                color: #4dabf7;
+                font-size: 18px;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid rgba(77, 171, 247, 0.15);
+                padding-bottom: 10px;
+            }
+
+                .skill-card h3 i {
+                    font-size: 20px;
+                }
+
+            .skill-card .skill-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .skill-card .skill-tag {
+                background: rgba(255, 255, 255, 0.12);
+                padding: 6px 14px;
+                border-radius: 25px;
+                font-size: 13px;
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+                .skill-card .skill-tag:hover {
+                    background: linear-gradient(135deg, #4dabf7, #6c5ce7);
+                    transform: translateY(-2px) scale(1.05);
+                    box-shadow: 0 8px 25px rgba(77, 171, 247, 0.4);
+                    border-color: transparent;
+                }
+
+        .scroll-hint {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+
+            .scroll-hint i {
+                margin-right: 8px;
+            }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .projects-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-category {
+            margin-bottom: 50px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid rgba(77, 171, 247, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+            /* ===== CATEGORY HEADERS - ROTATE ONCE 360° ===== */
+            .category-header h3 {
+                font-size: 28px;
+                color: #4dabf7;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                transform-style: preserve-3d;
+                perspective: 600px;
+                backface-visibility: hidden;
+                cursor: default;
+                transition: all 0.3s ease;
+            }
+
+                .category-header h3:hover {
+                    animation: rotateOnce 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+                    color: #fff;
+                    text-shadow: 0 0 20px rgba(77, 171, 247, 0.3);
+                }
+
+                .category-header h3 i {
+                    font-size: 26px;
+                    transition: all 0.3s ease;
+                }
+
+                .category-header h3:hover i {
+                    color: #fff;
+                }
+
+        .project-item {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .project-item::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, rgba(77, 171, 247, 0.05), transparent);
+                opacity: 0;
+                transition: all 0.4s ease;
+                border-radius: 20px;
+            }
+
+            .project-item:hover::before {
+                opacity: 1;
+            }
+
+            .project-item:hover {
+                transform: translateY(-6px);
+                background: rgba(77, 171, 247, 0.1);
+                border-color: rgba(77, 171, 247, 0.3);
+                box-shadow: 0 15px 40px rgba(77, 171, 247, 0.15);
+            }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+            .project-header h4 {
+                color: #fff;
+                font-size: 20px;
+                margin: 0;
+            }
+
+            .project-header .badge {
+                background: rgba(77, 171, 247, 0.15);
+                padding: 4px 14px;
+                border-radius: 30px;
+                font-size: 12px;
+                border: 1px solid rgba(77, 171, 247, 0.2);
+                color: #b0d4ff;
+                letter-spacing: 0.5px;
+            }
+
+            .project-header .achievement-badge {
+                background: linear-gradient(135deg, #f7b731, #f0932b);
+                padding: 4px 14px;
+                border-radius: 30px;
+                font-size: 11px;
+                font-weight: bold;
+                border: 1px solid rgba(247, 183, 49, 0.3);
+                color: #fff;
+                letter-spacing: 0.5px;
+            }
+
+            .project-header .grad-badge {
+                background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+                padding: 4px 14px;
+                border-radius: 30px;
+                font-size: 11px;
+                font-weight: bold;
+                border: 1px solid rgba(108, 92, 231, 0.3);
+                color: #fff;
+                letter-spacing: 0.5px;
+            }
+
+        .project-body {
+            display: flex;
+            flex-direction: row;
+            gap: 25px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+
+        .project-desc {
+            flex: 2;
+            min-width: 220px;
+        }
+
+            .project-desc ul {
+                padding-left: 22px;
+                margin: 8px 0;
+            }
+
+            .project-desc li {
+                margin: 5px 0;
+                line-height: 1.6;
+                color: #ddd;
+            }
+
+                .project-desc li::marker {
+                    color: #4dabf7;
+                }
+
+        .project-video {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+            .project-video:hover {
+                transform: scale(1.03);
+                box-shadow: 0 12px 40px rgba(77, 171, 247, 0.25);
+                border-color: rgba(77, 171, 247, 0.3);
+            }
+
+            .project-video video {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                object-fit: cover;
+                background: #0a0a0a;
+            }
+
+            .project-video .video-placeholder {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                min-height: 140px;
+                background: rgba(77, 171, 247, 0.08);
+                color: #aaa;
+                font-size: 14px;
+                padding: 20px;
+                text-align: center;
+                border: 1px dashed rgba(255, 255, 255, 0.1);
+            }
+
+        .courses-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .course-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px 25px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+            .course-item:hover {
+                transform: translateX(5px);
+                border-color: rgba(77, 171, 247, 0.3);
+                box-shadow: 0 0 30px rgba(77, 171, 247, 0.05);
+            }
+
+            .course-item h3 {
+                color: #4dabf7;
+                margin-bottom: 5px;
+            }
+
+            .course-item .course-source {
+                color: #aaa;
+                font-size: 14px;
+            }
+
+                .course-item .course-source i {
+                    margin-right: 6px;
+                    color: #4dabf7;
+                }
+
+        .softskills-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .soft-skill-tag {
+            background: rgba(77, 171, 247, 0.15);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(77, 171, 247, 0.2);
+            cursor: default;
+        }
+
+            .soft-skill-tag:hover {
+                background: linear-gradient(135deg, #4dabf7, #6c5ce7);
+                transform: scale(1.08);
+                box-shadow: 0 8px 30px rgba(77, 171, 247, 0.4);
+            }
+
+        .languages-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            max-width: 400px;
+            margin: 0 auto 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+            .language-item:hover {
+                border-color: rgba(77, 171, 247, 0.3);
+                transform: scale(1.02);
+                box-shadow: 0 0 30px rgba(77, 171, 247, 0.05);
+            }
+
+        .language-name {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .language-level {
+            color: #4dabf7;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            header {
+                width: 90%;
+                padding: 12px 20px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            header ul li a {
+                padding: 6px 14px;
+                font-size: 14px;
+            }
+
+            .content h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            header {
+                width: 95%;
+                padding: 12px 15px;
+            }
+
+                header ul {
+                    gap: 5px;
+                }
+
+                    header ul li a {
+                        padding: 5px 12px;
+                        font-size: 13px;
+                    }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+            }
+
+            .AH {
+                font-size: 26px !important;
+                transform: translateY(-120px);
+            }
+
+            .content h2 {
+                font-size: 32px;
+            }
+
+            .content {
+                padding: 40px 25px;
+            }
+
+            .project-body {
+                flex-direction: column;
+            }
+
+            .project-video {
+                max-width: 100%;
+            }
+
+            .category-header h3 {
+                font-size: 24px;
+            }
+
+            .skill-card {
+                min-width: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+                top: 10px;
+                border-radius: 20px;
+            }
+
+                header ul {
+                    justify-content: center;
+                    width: 100%;
+                }
+
+                    header ul li a {
+                        padding: 5px 10px;
+                        font-size: 12px;
+                    }
+
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .AH {
+                font-size: 22px !important;
+                transform: translateY(-100px);
+            }
+
+            .content {
+                padding: 30px 20px;
+                margin-top: 120px;
+            }
+
+                .content h2 {
+                    font-size: 28px;
+                    margin: 15px 0 20px;
+                }
+
+            .project-item {
+                padding: 18px;
+            }
+
+            .project-header h4 {
+                font-size: 18px;
+            }
+
+            .project-video {
+                min-width: 100%;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .category-header h3 {
+                    font-size: 22px;
+                    justify-content: center;
+                }
+
+            .skill-card {
+                min-width: 200px;
+            }
+
+            .skills-scroll-wrapper {
+                gap: 15px;
+                padding: 10px 5px 20px 5px;
+            }
+
+            .content h2:hover,
+            .category-header h3:hover {
+                animation: rotateOnce 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 12px 10px;
+            }
+
+                header ul {
+                    gap: 4px;
+                }
+
+                    header ul li a {
+                        padding: 4px 8px;
+                        font-size: 11px;
+                    }
+
+            .logo {
+                width: 35px;
+                height: 35px;
+            }
+
+            .AH {
+                font-size: 18px !important;
+                transform: translateY(-80px);
+            }
+
+            .content {
+                padding: 20px 15px;
+                margin-top: 130px;
+            }
+
+                .content h2 {
+                    font-size: 24px;
+                }
+
+            .project-item {
+                padding: 14px;
+            }
+
+            .project-header h4 {
+                font-size: 16px;
+            }
+
+            .project-video .video-placeholder {
+                font-size: 12px;
+                min-height: 100px;
+            }
+
+            .category-header h3 {
+                font-size: 19px;
+            }
+
+            .skill-card {
+                min-width: 170px;
+                padding: 18px 15px;
+            }
+
+                .skill-card h3 {
+                    font-size: 16px;
+                }
+
+                .skill-card .skill-tag {
+                    font-size: 11px;
+                    padding: 4px 10px;
+                }
+        }
+
+        @media (max-width: 400px) {
+            header ul li a {
+                padding: 3px 6px;
+                font-size: 10px;
+            }
+
+            .logo {
+                width: 30px;
+                height: 30px;
+            }
+
+            .AH {
+                font-size: 16px !important;
+                transform: translateY(-60px);
+            }
+
+            .content h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                height: 70vh;
+            }
+
+                .main img {
+                    height: 70vh;
+                }
+
+                .main::after {
+                    height: 50px;
+                }
+
+            #moon {
+                width: 120px;
+            }
+
+            #car6 {
+                width: 120px;
+            }
+
+            .skill-card:hover,
+            .soft-skill-tag:hover,
+            .project-item:hover,
+            .contact-details a:hover,
+            .logo:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+
+            .content h2:hover,
+            .category-header h3:hover {
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #10001f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4dabf7;
+            border-radius: 4px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #6c5ce7;
+            }
+
+        ::selection {
+            background: #4dabf7;
+            color: #200016;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/my.png" alt="Logo" class="logo">
+        </div>
+        <ul>
+            <li><a href="#" class="active" data-section="home">Home</a></li>
+            <li><a href="#" data-section="profile">Profile</a></li>
+            <li><a href="#" data-section="education">Education</a></li>
+            <li><a href="#" data-section="skills">Technical Skills</a></li>
+            <li><a href="#" data-section="projects">Projects</a></li>
+            <li><a href="#" data-section="courses">Courses</a></li>
+            <li><a href="#" data-section="softskills">Soft Skills</a></li>
+            <li><a href="#" data-section="languages">Languages</a></li>
+        </ul>
+    </header>
+
+    <section class="main">
+        <img src="images/stars1.png" id="stars">
+        <h3 class="AH">a7medH</h3>
+        <img src="images/moon2.png" id="moon">
+        <img src="images/mountains3.png" id="img3">
+        <img src="images/mountains4.png" id="img4">
+        <img src="images/street5.png" id="img5">
+        <img src="images/car6.png" id="img6">
+        <img src="images/mountains7.png" id="img7">
+    </section>
+
+    <section>
+        <div class="content" id="dynamicContent"></div>
+    </section>
+
+    <script>
+        // ===== PARALLAX =====
+        let stars = document.getElementById('stars');
+        let moon = document.getElementById('moon');
+        let mountains3 = document.getElementById('img3');
+        let mountains4 = document.getElementById('img4');
+        let street5 = document.getElementById('img5');
+        let car6 = document.getElementById('img6');
+        let mountains7 = document.getElementById('img7');
+        let ah = document.querySelector('.AH');
+
+        window.onscroll = function () {
+            let value = scrollY;
+            let speedFactor = (window.innerWidth <= 768) ? 0.7 : 1;
+
+            if (stars) stars.style.right = value + 'px';
+            if (moon) moon.style.top = (value * 5 * speedFactor) + 'px';
+            if (mountains3) mountains3.style.top = (value * 2 * speedFactor) + 'px';
+            if (mountains4) mountains4.style.top = (value * 1.5 * speedFactor) + 'px';
+            if (street5) street5.style.top = value + 'px';
+            if (car6) {
+                car6.style.top = value + 'px';
+                car6.style.right = (value * 3 * speedFactor) + 'px';
+            }
+            if (ah) {
+                ah.style.fontSize = value + 'px';
+                if (scrollY >= 67) {
+                    ah.style.fontSize = 67 + 'px';
+                    ah.style.position = 'fixed';
+                    if (scrollY >= 478) {
+                        ah.style.display = 'none';
+                    } else {
+                        ah.style.display = 'block';
+                    }
+                    if (scrollY >= 127) {
+                        document.querySelector('.main').style.background = 'linear-gradient(#376281,#10001f)';
+                    } else {
+                        document.querySelector('.main').style.background = 'linear-gradient(#200016,#10001f)';
+                    }
+                }
+            }
+        }
+
+        // ===== VIDEO HELPER =====
+        function videoBlock(src, title) {
+            if (src && src.trim() !== '') {
+                return `
+                                <div class="project-video">
+                                    <video controls preload="metadata">
+                                        <source src="${src}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            `;
+            } else {
+                return `
+                                <div class="project-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-video" style="margin-right:10px;font-size:20px;"></i>
+                                        Demo video coming soon
+                                    </div>
+                                </div>
+                            `;
+            }
+        }
+
+        // ===== PROJECTS DATA (Eco Smart Bin FIRST) =====
+        const mobileProjects = [{
+            title: '♻️ Eco Smart Bin (Graduation Project - A+)',
+            badge: 'Kotlin · Firebase · IoT',
+            desc: [
+                'IoT-based smart waste management system promoting recycling through reward points',
+                'QR Code scanning, Firebase Authentication, Retrofit APIs, push notifications',
+                'Track recycling history and earn rewards',
+                '🏆 Awarded 3rd Place at the Geniuses Forum by Egyptian Ministry of Higher Education'
+            ],
+            video: 'videos/0635.mp4',
+            achievement: true,
+            grad: true
+        }, {
+            title: '🤖 VHDL Code Generator Chatbot',
+            badge: 'Kotlin · AI · VHDL',
+            desc: [
+                'Android app built with Kotlin that generates VHDL code for digital components',
+                'Supports MUX, DeMUX, Decoder, Encoder, Comparator, SRAM, SIPO, PISO, and PIPO',
+                'Users can choose Standard, Function, or Procedure implementations',
+                'Customizable Entity and Architecture names, with optional Enable and Reset signals',
+                'Interactive chat interface for seamless code generation'
+            ],
+            video: 'videos/0636.mp4'
+        }, {
+            title: '🥗 Healthy Chat',
+            badge: 'Kotlin · AI · Mistral API',
+            desc: [
+                'AI-powered Android app helping users make healthier food choices using Mistral AI API',
+                'Provides nutritional information, calorie estimation, healthy recipes, and food image analysis',
+                'Interactive chat interface with Firebase Authentication (Guest Mode support)',
+                'Room Database for offline conversation history',
+                'Camera and gallery image uploads with clean modern UI'
+            ],
+            video: 'videos/0634.mp4'
+        }, {
+            title: '🎬 Movies App',
+            badge: 'Kotlin · Firebase · REST',
+            desc: [
+                'Android app displaying popular movies using REST APIs',
+                'Firebase Auth & Firestore integration with MVVM architecture',
+                'Movie details view and advanced search'
+            ],
+            video: 'videos/0630.mp4'
+        }, {
+            title: '📰 News App',
+            badge: 'Kotlin · APIs',
+            desc: [
+                'Real-time news fetching with category-based filtering',
+                'Clean and fast UI',
+                'Uses Retrofit and Glide'
+            ],
+            video: 'videos/0632.mp4'
+        }, {
+            title: '📚 Kids Stories App',
+            badge: 'Kotlin · Firebase',
+            desc: [
+                'Interactive storytelling app for children',
+                'Firestore & Storage for multimedia content',
+                'Kid-friendly and engaging interface'
+            ],
+            video: 'videos/0631.mp4'
+        }, {
+            title: '📱 Personal CV App',
+            badge: 'Android · Fragments · Material',
+            desc: [
+                'Android app presenting my CV in a modern UI',
+                'Supports Light & Dark Mode, Arabic & English',
+                'Fragment-based navigation with smooth animations'
+            ],
+            video: 'videos/0633.mp4'
+        }];
+
+        const frontendProjects = [{
+            title: '🛒 Inventory & XO Game',
+            badge: 'HTML · CSS · JS · LocalStorage',
+            desc: [
+                'Simple inventory management (add/delete/edit/update price)',
+                'Built-in Tic-Tac-Toe (XO) game with AI opponent',
+                'Login/Logout system with data persistence'
+            ],
+            video: 'videos/0637.mp4'
+        }, {
+            title: '🍽️ Restaurant Reports',
+            badge: 'HTML · CSS · JS · Charts',
+            desc: [
+                'Interactive restaurant reports dashboard with visual charts',
+                'Login/Logout system with role-based access',
+                'Data filtering, sorting, and export functionality'
+            ],
+            video: 'videos/0639.mp4'
+        }, {
+            title: '🗄️ Database Systems Projects',
+            badge: 'MySQL · ERD · Schema Design',
+            desc: [
+                'Designed restaurant and smart garbage collection database systems',
+                'Complete ERD, relational schema, and data modeling',
+                'Complex SQL queries with joins, subqueries, and optimization'
+            ],
+            video: 'videos/0638.mp4'
+        }];
+
+        // ===== SKILLS CARDS =====
+        function getSkillsHTML() {
+            return `
+                            <div class="skills-content">
+                                <div class="skills-scroll-wrapper">
+                                    <div class="skill-card">
+                                        <h3><i class="fas fa-laptop-code"></i> Languages</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Kotlin</span>
+                                            <span class="skill-tag">C++</span>
+                                            <span class="skill-tag">JavaScript</span>
+                                            <span class="skill-tag">Python</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h3><i class="fas fa-mobile-alt"></i> Mobile</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Android</span>
+                                            <span class="skill-tag">Firebase</span>
+                                            <span class="skill-tag">MVVM</span>
+                                            <span class="skill-tag">Retrofit</span>
+                                            <span class="skill-tag">Glide</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h3><i class="fas fa-database"></i> Databases</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">MySQL</span>
+                                            <span class="skill-tag">SQLite</span>
+                                            <span class="skill-tag">ERD</span>
+                                            <span class="skill-tag">Schema Design</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h3><i class="fas fa-paint-brush"></i> Front-End</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">HTML5</span>
+                                            <span class="skill-tag">CSS3</span>
+                                            <span class="skill-tag">JavaScript</span>
+                                            <span class="skill-tag">Responsive</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-card">
+                                        <h3><i class="fas fa-tools"></i> Tools</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Git</span>
+                                            <span class="skill-tag">GitHub</span>
+                                            <span class="skill-tag">Android Studio</span>
+                                            <span class="skill-tag">VS Code</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="scroll-hint">
+                                    <i class="fas fa-arrows-alt-h"></i> Scroll to see more skills
+                                </div>
+                            </div>
+                        `;
+        }
+
+        // ===== SECTIONS =====
+        const sections = {
+            home: `
+                            <h2><i class="fas fa-home"></i> Home</h2>
+                            <div class="welcome-text">
+                                <p>🎓 <span class="highlight">Fresh Graduate</span> | Junior Software Developer | Computer Engineer</p>
+                                <p>Scroll down or use the navigation menu to explore my CV</p>
+                            </div>
+                        `,
+
+            profile: `
+                            <h2><i class="fas fa-user"></i> Profile</h2>
+                            <div class="profile-content">
+                                <p>🎓 <span class="highlight">Fresh Graduate</span> in Computer Engineering (Electrical Engineering Department) with a strong foundation in software development, embedded systems, and database design. Proficient in <span class="highlight">C++</span> and <span class="highlight">Android development (Kotlin)</span>, with hands-on experience in relational databases using <span class="highlight">MySQL</span>, including ERD design and complex SQL queries. Passionate about building innovative solutions and seeking a junior role to apply knowledge, learn, and grow professionally.</p>
+
+                                <div class="contact-details">
+                                    <p><strong><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</strong></p>
+                                    <p>
+                                        <strong><i class="fab fa-linkedin"></i> LinkedIn:</strong> <a href="https://www.linkedin.com/in/ahmed-hisham-8b78832a6/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ahmed-hisham</a><br>
+                                        <strong><i class="fab fa-github"></i> GitHub:</strong> <a href="https://github.com/a7medhisham" target="_blank" rel="noopener noreferrer">github.com/a7medhisham</a>
+                                    </p>
+                                </div>
+                            </div>
+                        `,
+
+            education: `
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                            <div class="education-content">
+                                <div class="education-item">
+                                    <h3>🏛️ Modern Academy for Engineering & Technology</h3>
+                                    <p class="degree">
+                                        Bachelor of Computer Engineering (Electrical Engineering Dept.)
+                                        <span class="gba-badge">🎯 3.6 GBA</span>
+                                    </p>
+                                    <p class="location"><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</p>
+                                    <p class="date"><i class="fas fa-check-circle"></i> Graduated 2026</p>
+                                </div>
+                            </div>
+                        `,
+
+            skills: `
+                            <h2><i class="fas fa-code"></i> Technical Skills</h2>
+                            ${getSkillsHTML()}
+                        `,
+
+            projects: `
+                            <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                            <div class="projects-wrapper">
+
+                                <div class="project-category">
+                                    <div class="category-header">
+                                        <h3><i class="fas fa-mobile-alt"></i> Mobile Applications</h3>
+                                    </div>
+                                    ${mobileProjects.map(p => `
+                                        <div class="project-item">
+                                            <div class="project-header">
+                                                <h4>${p.title}</h4>
+                                                <span class="badge">${p.badge}</span>
+                                                ${p.grad ? '<span class="grad-badge">🎓 Graduation Project</span>' : ''}
+                                                ${p.achievement ? '<span class="achievement-badge">🏆 3rd Place</span>' : ''}
+                                            </div>
+                                            <div class="project-body">
+                                                <div class="project-desc">
+                                                    <ul>
+                                                        ${p.desc.map(d => `<li>${d}</li>`).join('')}
+                                                    </ul>
+                                                </div>
+                                                ${videoBlock(p.video, p.title)}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="project-category">
+                                    <div class="category-header">
+                                        <h3><i class="fas fa-code"></i> Front-End</h3>
+                                    </div>
+                                    ${frontendProjects.map(p => `
+                                        <div class="project-item">
+                                            <div class="project-header">
+                                                <h4>${p.title}</h4>
+                                                <span class="badge">${p.badge}</span>
+                                            </div>
+                                            <div class="project-body">
+                                                <div class="project-desc">
+                                                    <ul>
+                                                        ${p.desc.map(d => `<li>${d}</li>`).join('')}
+                                                    </ul>
+                                                </div>
+                                                ${videoBlock(p.video, p.title)}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                            </div>
+                        `,
+
+            courses: `
+                            <h2><i class="fas fa-certificate"></i> Courses</h2>
+                            <div class="courses-content">
+                                <div class="course-item">
+                                    <h3><i class="fas fa-android"></i> Android Development Course</h3>
+                                    <p>Russian Cultural Center · Completed</p>
+                                </div>
+                                <div class="course-item">
+                                    <h3><i class="fas fa-laptop"></i> Front-End & Database Fundamentals</h3>
+                                     <p class="course-source"><i class="fas fa-university"></i> Summer Course & College</p>
+                                </div>
+                                <div class="course-item">
+                                    <h3><i class="fas fa-database"></i> MySQL & Database Design</h3>
+                                    <p class="course-source"><i class="fas fa-university"></i> Summer Course & College</p>
+                                </div>
+                            </div>
+                        `,
+
+            softskills: `
+                            <h2><i class="fas fa-users"></i> Soft Skills</h2>
+                            <div class="softskills-content">
+                                <div class="skills-list">
+                                    <span class="soft-skill-tag"><i class="fas fa-puzzle-piece"></i> Problem Solving</span>
+                                    <span class="soft-skill-tag"><i class="fas fa-hands-helping"></i> Teamwork</span>
+                                    <span class="soft-skill-tag"><i class="fas fa-book-reader"></i> Self-Learning</span>
+                                    <span class="soft-skill-tag"><i class="fas fa-clock"></i> Time Management</span>
+                                    <span class="soft-skill-tag"><i class="fas fa-comments"></i> Communication</span>
+                                </div>
+                            </div>
+                        `,
+
+            languages: `
+                            <h2><i class="fas fa-language"></i> Languages</h2>
+                            <div class="languages-content">
+                                <div class="language-item">
+                                    <span class="language-name"><i class="fas fa-flag"></i> Arabic</span>
+                                    <span class="language-level">Native</span>
+                                </div>
+                                <div class="language-item">
+                                    <span class="language-name"><i class="fas fa-flag-usa"></i> English</span>
+                                    <span class="language-level">Intermediate (B1)</span>
+                                </div>
+                            </div>
+                        `
+        };
+
+        // ===== NAVIGATION =====
+        const menuLinks = document.querySelectorAll('header ul li a');
+        const contentDiv = document.getElementById('dynamicContent');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+
+                if (section === 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    if (ah) ah.style.display = 'block';
+                }
+
+                if (contentDiv && sections[section]) {
+                    contentDiv.innerHTML = sections[section];
+                }
+
+                menuLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // ===== INIT =====
+        if (contentDiv) {
+            contentDiv.innerHTML = sections.home;
+        }
+    </script>
+</body>
+</html>
